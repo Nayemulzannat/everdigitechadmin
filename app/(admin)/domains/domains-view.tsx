@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { Pencil, Plus, Tag, Trash2 } from "lucide-react";
+import { ArrowRightLeft, Pencil, Plus, Tag, Trash2 } from "lucide-react";
 import { Can } from "@/components/auth";
 import { PageHeader } from "@/components/layout";
 import {
@@ -122,6 +122,10 @@ export function DomainsView() {
         description="The domain names of the clients, when they end, and who owns them."
         actions={
           <>
+            <Link href="/domains/transfers" className={buttonVariants({ variant: "secondary" })}>
+              <ArrowRightLeft aria-hidden="true" className="mr-2 size-4" />
+              Transfers
+            </Link>
             <Link href="/domains/extensions" className={buttonVariants({ variant: "secondary" })}>
               <Tag aria-hidden="true" className="mr-2 size-4" />
               Extensions and prices
