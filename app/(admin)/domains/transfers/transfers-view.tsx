@@ -147,9 +147,7 @@ export function TransfersView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="Business"
         title="Domain transfers"
-        description="Domains clients bring from another registrar. When the invoice is paid, send the transfer at the registrar, mark it sent, and complete it when the domain arrives."
         actions={
           <Link href="/domains" className={buttonVariants({ variant: "secondary" })}>
             <ArrowLeft aria-hidden="true" className="mr-2 size-4" />

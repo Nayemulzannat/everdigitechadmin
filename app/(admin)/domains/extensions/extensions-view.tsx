@@ -86,9 +86,7 @@ export function ExtensionsView() {
       </Link>
 
       <PageHeader
-        eyebrow="Business"
         title="Extensions and prices"
-        description="The extensions the website sells. Get the whole list from Dynadot, set how a price is worked out, and type a price only where you want your own. Prices are before tax."
         actions={
           <Can permission="domains.edit">
             <Button variant="secondary" leadingIcon={<CloudDownload aria-hidden="true" className="size-4" />} loading={sync.isPending} onClick={runSync}>

@@ -23,9 +23,7 @@ export function GroupsView() {
       </Link>
 
       <PageHeader
-        eyebrow="Business"
         title="Product groups"
-        description="The sections of the catalog. Each product belongs to one group."
         actions={
           <Can permission="products.create">
             <Button leadingIcon={<Plus aria-hidden="true" className="size-4" strokeWidth={2.2} />} onClick={() => setForm({ type: "create" })}>

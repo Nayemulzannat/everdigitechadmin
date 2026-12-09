@@ -111,9 +111,7 @@ export function DepartmentsView() {
       </Link>
 
       <PageHeader
-        eyebrow="Support"
         title="Departments"
-        description="What clients choose from when they open a ticket. The order here is the order they see."
         actions={
           <Can permission="tickets.edit">
             <Button leadingIcon={<Plus aria-hidden="true" className="size-4" strokeWidth={2.2} />} onClick={() => setForm({ type: "create" })}>

@@ -112,9 +112,7 @@ export function ProductsView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="Business"
         title="Products & pricing"
-        description="What clients can buy, and what it costs for each billing cycle."
         actions={
           <>
             <Can permission="settings.edit">

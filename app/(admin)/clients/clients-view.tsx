@@ -99,9 +99,7 @@ export function ClientsView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="Business"
         title="Clients"
-        description="Everyone who has an account with EverDigitech, with their services, balance and status."
         actions={
           <>
             {/* Phone: icon-only Export next to a full "Add client". */}

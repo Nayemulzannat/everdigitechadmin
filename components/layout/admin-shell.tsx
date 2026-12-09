@@ -10,7 +10,8 @@ import { Logo } from "./logo";
 import { Sidebar } from "./sidebar";
 import { SidebarNav } from "./sidebar-nav";
 import { SEARCH_PLACEHOLDER, Topbar } from "./topbar";
-import { AdminPill, UserCard, type CurrentUser } from "./user-card";
+import { UserCard, type CurrentUser } from "./user-card";
+import { useSidebarCollapsed } from "./use-sidebar-expanded";
 
 const LG_QUERY = "(min-width: 1024px)";
 
@@ -61,12 +62,23 @@ function SignedInShell({ user, onSignOut, children }: { user: CurrentUser; onSig
   const menuOpen = menuOpenedAt === pathname;
   const searchOpen = searchOpenedAt === pathname;
 
+  const [sidebarCollapsed, setSidebarCollapsed] = useSidebarCollapsed();
   const desktopSearchRef = useRef<HTMLInputElement>(null);
   const sheetSearchRef = useRef<HTMLInputElement>(null);
 
   // Ctrl/Cmd + K focuses search at every width: the top-bar input from lg, the search sheet below.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      // Ctrl/Cmd + B hides or shows the desktop sidebar (not while typing, where it can mean bold).
+      if (event.key.toLowerCase() === "b" && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+        const target = event.target as HTMLElement | null;
+        const typing = target?.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "");
+        if (!typing && window.matchMedia(LG_QUERY).matches) {
+          event.preventDefault();
+          setSidebarCollapsed(!sidebarCollapsed);
+        }
+        return;
+      }
       if (event.key.toLowerCase() !== "k" || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
       event.preventDefault();
       if (window.matchMedia(LG_QUERY).matches) {
@@ -80,7 +92,7 @@ function SignedInShell({ user, onSignOut, children }: { user: CurrentUser; onSig
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [sidebarCollapsed, setSidebarCollapsed]);
 
   return (
     <div className="flex min-h-dvh">
@@ -100,7 +112,7 @@ function SignedInShell({ user, onSignOut, children }: { user: CurrentUser; onSig
           onOpenSearch={() => setSearchOpenedAt(pathname)}
           searchInputRef={desktopSearchRef}
         />
-        <main id="main" tabIndex={-1} className="w-full max-w-[1360px] min-w-0 flex-1 px-4 py-4 outline-none md:px-6 md:py-6 xl:px-8 xl:py-8">
+        <main id="main" tabIndex={-1} className="w-full max-w-[1360px] min-w-0 flex-1 px-4 py-3 outline-none md:px-6 md:py-4 xl:px-7 xl:py-5">
           {children}
         </main>
       </div>
@@ -109,7 +121,6 @@ function SignedInShell({ user, onSignOut, children }: { user: CurrentUser; onSig
         open={menuOpen}
         onClose={() => setMenuOpenedAt(null)}
         title={<Logo />}
-        description={<AdminPill className="mt-1.5" />}
         closeLabel="Close menu"
       >
         <div className="flex min-h-full flex-col gap-5">

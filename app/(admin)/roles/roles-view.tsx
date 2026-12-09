@@ -61,9 +61,7 @@ export function RolesView() {
 
   const header = (
     <PageHeader
-      eyebrow="Administration"
       title="Roles & permissions"
-      description="Decide what each staff role can see and change in the admin console."
       actions={
         <Can permission="roles.create">
           <Button

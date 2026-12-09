@@ -151,9 +151,7 @@ export function TicketsView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="Support"
         title="Support tickets"
-        description="Requests from clients. Answer them, assign them, and close them when they are done."
         actions={
           <>
             <TicketAlertSettings />

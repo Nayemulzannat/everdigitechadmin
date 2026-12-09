@@ -50,7 +50,7 @@ export function SearchInput({
           aria-keyshortcuts={shortcut ? shortcut.replace(/\s+/g, "+") : undefined}
           className={cn(
             controlClasses(Boolean(error)),
-            "h-11 pr-3",
+            "h-10 pr-3",
             muted ? "pl-10.5" : "pl-9",
             muted && !error && "border-border bg-surface-muted focus:bg-surface",
             shortcut && "sm:pr-18",

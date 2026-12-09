@@ -69,7 +69,7 @@ export function ActionMenu({ label, items, className }: ActionMenuProps) {
         aria-label={label}
         aria-haspopup="menu"
         className={cn(
-          "inline-flex size-11 shrink-0 items-center justify-center rounded-nav border border-input-border bg-surface text-text-secondary transition-colors",
+          "relative inline-flex size-9 shrink-0 before:absolute before:-inset-1 items-center justify-center rounded-nav border border-input-border bg-surface text-text-secondary transition-colors",
           "hover:bg-surface-muted hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
           className,
         )}

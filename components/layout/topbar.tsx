@@ -2,11 +2,12 @@
 
 import { useSyncExternalStore, type RefObject } from "react";
 import Link from "next/link";
-import { Bell, Menu, Plus, Search } from "lucide-react";
+import { Bell, Menu, PanelLeftClose, PanelLeftOpen, Plus, Search } from "lucide-react";
 import { Can } from "@/components/auth/can";
 import { Avatar, Button, SearchInput } from "@/components/ui";
 import type { PermissionKey } from "@/types/permissions";
 import { Logo } from "./logo";
+import { SIDEBAR_ID, useSidebarCollapsed } from "./use-sidebar-expanded";
 import type { CurrentUser } from "./user-card";
 import { UserMenu } from "./user-menu";
 
@@ -37,10 +38,11 @@ export interface TopbarProps {
 
 /**
  * Below lg: menu · logo · search, create, notifications, avatar (60px tall).
- * lg+: full search with shortcut hint · Quick create · notifications (72px tall).
+ * lg+: sidebar toggle · full search with shortcut hint · Quick create · notifications (72px tall).
  */
 export function Topbar({ user, onOpenMenu, onOpenSearch, searchInputRef }: TopbarProps) {
   const shortcut = useSearchShortcutLabel();
+  const [sidebarCollapsed, setSidebarCollapsed] = useSidebarCollapsed();
 
   return (
     <header className="sticky top-0 z-20 flex h-15 shrink-0 items-center gap-2 border-b border-border bg-surface px-4 md:px-6 lg:h-18 lg:gap-4 xl:px-8">
@@ -53,6 +55,19 @@ export function Topbar({ user, onOpenMenu, onOpenSearch, searchInputRef }: Topba
       >
         <Logo size="sm" compact />
       </Link>
+
+      <Button
+        iconOnly
+        variant="ghost"
+        aria-label={sidebarCollapsed ? "Show the sidebar" : "Hide the sidebar"}
+        aria-expanded={!sidebarCollapsed}
+        aria-controls={SIDEBAR_ID}
+        title={sidebarCollapsed ? "Show the sidebar (Ctrl B)" : "Hide the sidebar (Ctrl B)"}
+        onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+        className="-ml-2 hidden shrink-0 lg:inline-flex"
+      >
+        {sidebarCollapsed ? <PanelLeftOpen aria-hidden="true" className="size-5" /> : <PanelLeftClose aria-hidden="true" className="size-5" />}
+      </Button>
 
       <form role="search" onSubmit={(event) => event.preventDefault()} className="hidden w-full max-w-[440px] lg:block">
         <SearchInput

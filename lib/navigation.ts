@@ -13,6 +13,7 @@ import {
   Tag,
   User,
   Users,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 import type { PermissionKey } from "@/types/permissions";
@@ -45,8 +46,9 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Business",
     items: [
       { label: "Clients", href: "/clients", icon: Users, permission: "clients.view" },
-      { label: "Orders", href: "/orders", icon: ShoppingBag, permission: "orders.view", badge: 6 },
+      { label: "Orders", href: "/orders", icon: ShoppingBag, permission: "orders.view" },
       { label: "Invoices", href: "/invoices", icon: FileText, permission: "invoices.view" },
+      { label: "Payments", href: "/payments", icon: Wallet, permission: "payments.view" },
       { label: "Hosting services", href: "/hosting", icon: Server, permission: "services.view" },
       { label: "Domains", href: "/domains", icon: Globe, permission: "domains.view" },
       { label: "Products & pricing", href: "/products", icon: Tag, permission: "products.view" },

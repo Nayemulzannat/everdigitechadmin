@@ -6,7 +6,7 @@ export type ControlSize = "md" | "lg";
 
 export type InputProps = Omit<ComponentProps<"input">, "size"> &
   FieldProps & {
-    /** md is 44px (forms, filters); lg is 48px (sign-in). */
+    /** md is 40px (forms, filters); lg is 44px (sign-in). */
     controlSize?: ControlSize;
     /** Shown at the end of the label row, e.g. a "Forgot password?" link. */
     labelAction?: ReactNode;
@@ -41,7 +41,7 @@ export function Input({
           aria-describedby={ids.ariaDescribedBy}
           className={cn(
             controlClasses(Boolean(error)),
-            controlSize === "lg" ? "h-12 px-3.5 sm:text-[15px]" : "h-11 px-3",
+            controlSize === "lg" ? "h-11 px-3.5 sm:text-[15px]" : "h-10 px-3",
             trailing && "pr-12",
             inputClassName,
           )}

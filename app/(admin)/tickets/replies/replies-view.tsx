@@ -21,9 +21,7 @@ export function RepliesView() {
       </Link>
 
       <PageHeader
-        eyebrow="Support"
         title="Saved replies"
-        description="Answers you give again and again. Staff insert one into a ticket with one click, and can change it before sending."
         actions={
           <Button leadingIcon={<Plus aria-hidden="true" className="size-4" strokeWidth={2.2} />} onClick={() => setForm({ type: "create" })}>
             Add reply

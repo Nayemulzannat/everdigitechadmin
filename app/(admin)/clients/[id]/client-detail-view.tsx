@@ -2,10 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowLeft, LogIn, Pencil } from "lucide-react";
+import { ArrowLeft, FilePlus, LogIn, Pencil } from "lucide-react";
 import { Can } from "@/components/auth";
 import { PageHeader } from "@/components/layout";
-import { Alert, Avatar, Button, Card, Dialog, EmptyState, Input, Select, Skeleton, StatusPill, type StatusTone } from "@/components/ui";
+import { Alert, Avatar, Button, Card, Dialog, EmptyState, Input, Select, Skeleton, StatusPill, buttonVariants, type StatusTone } from "@/components/ui";
 import { CLIENT_GROUPS, CLIENT_GROUP_LABELS, CLIENT_STATUSES, useClient, useImpersonateClient, useUpdateClient, type ClientDetail, type ClientGroup, type ClientStatus } from "@/lib/api/clients";
 import { toApiError } from "@/lib/api/errors";
 import { cn } from "@/lib/cn";
@@ -143,6 +143,12 @@ export function ClientDetailView({ id }: { id: string }) {
               >
                 Log in as client
               </Button>
+            </Can>
+            <Can permission="invoices.create">
+              <Link href={`/invoices/new?account=${client.id}`} className={buttonVariants({ variant: "secondary" })}>
+                <FilePlus aria-hidden="true" className="mr-2 size-4" />
+                New invoice
+              </Link>
             </Can>
           </>
         }

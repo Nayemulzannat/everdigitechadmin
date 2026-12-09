@@ -17,12 +17,15 @@ const variants: Record<ButtonVariant, string> = {
   ghost: "border-transparent bg-transparent text-text-secondary hover:bg-neutral-soft hover:text-text",
 };
 
-// sm is 40px to match the design; the ::before grows its hit area to 44px (docs/RESPONSIVE.md).
+// Compact: md is 36px, sm 32px; the ::before grows the hit area towards 44px for touch (docs/RESPONSIVE.md).
 const sizes: Record<ButtonSize, { text: string; icon: string }> = {
-  md: { text: "h-11 gap-2 rounded-control px-4 text-sm", icon: "size-11 rounded-control" },
+  md: {
+    text: "h-9 gap-1.5 rounded-nav px-3.5 text-[13px] before:absolute before:-inset-1 [&_svg]:size-4",
+    icon: "size-9 rounded-nav before:absolute before:-inset-1",
+  },
   sm: {
-    text: "h-10 gap-1.5 rounded-nav px-3 text-[13px] before:absolute before:-inset-0.5",
-    icon: "size-10 rounded-nav before:absolute before:-inset-0.5",
+    text: "h-8 gap-1.5 rounded-nav px-2.5 text-xs before:absolute before:-inset-1.5 [&_svg]:size-3.5",
+    icon: "size-8 rounded-nav before:absolute before:-inset-1.5",
   },
 };
 

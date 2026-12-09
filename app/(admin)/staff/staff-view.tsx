@@ -157,9 +157,7 @@ export function StaffView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="Administration"
         title="Staff"
-        description="People who can sign in to the admin console. What each person can do comes from their role."
         actions={
           <>
             <Can permission="roles.view">

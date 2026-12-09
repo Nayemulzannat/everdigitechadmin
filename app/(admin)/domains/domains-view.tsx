@@ -117,9 +117,7 @@ export function DomainsView() {
   return (
     <div className="flex flex-col gap-4 md:gap-6">
       <PageHeader
-        eyebrow="Business"
         title="Domains"
-        description="The domain names of the clients, when they end, and who owns them."
         actions={
           <>
             <Link href="/domains/transfers" className={buttonVariants({ variant: "secondary" })}>

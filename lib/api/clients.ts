@@ -90,8 +90,9 @@ export async function getClient(id: string): Promise<ClientDetail> {
   return (await api.get<ApiResource<ClientDetail>>(`${ADMIN_PREFIX}/clients/${id}`)).data.data;
 }
 
-export function useClient(id: string) {
-  return useQuery({ queryKey: clientDetailKey(id), queryFn: () => getClient(id) });
+/** `enabled: false` skips the request (for pages where the client is optional). */
+export function useClient(id: string, enabled = true) {
+  return useQuery({ queryKey: clientDetailKey(id), queryFn: () => getClient(id), enabled: enabled && id !== "" });
 }
 
 export function useUpdateClient(id: string) {

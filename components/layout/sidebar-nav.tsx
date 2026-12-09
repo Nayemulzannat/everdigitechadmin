@@ -5,15 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useTicketAlerts } from "@/components/providers/ticket-alerts-provider";
+import { usePendingOrdersCount } from "@/lib/api/orders";
+import { usePendingPaymentsCount } from "@/lib/api/payments";
+import { useServicesTodoCount } from "@/lib/api/services";
 import { Badge } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { NAV_GROUPS, isNavItemActive } from "@/lib/navigation";
 
 export interface SidebarNavProps {
-  /**
-   * Icon-rail mode. Only takes effect below xl (the rail exists at lg); from xl the full sidebar always shows,
-   * so every rail style here is scoped with `max-xl:`.
-   */
+  /** Icon-rail mode: icons only, labels for screen readers and as tooltips. */
   collapsed?: boolean;
   /** Called when a link is chosen (the mobile drawer closes on it). */
   onNavigate?: () => void;
@@ -27,6 +27,9 @@ export function SidebarNav({ collapsed = false, onNavigate, onItemHint, classNam
   const idPrefix = useId();
   const { can } = useAuth();
   const { waiting } = useTicketAlerts();
+  const { data: pendingOrders } = usePendingOrdersCount(can("orders.view"));
+  const { data: pendingPayments } = usePendingPaymentsCount(can("payments.view"));
+  const { data: servicesTodo } = useServicesTodoCount(can("services.view"));
 
   // Only the pages this staff member may open; groups left empty disappear.
   const groups = NAV_GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !i.permission || can(i.permission)) })).filter(
@@ -47,20 +50,21 @@ export function SidebarNav({ collapsed = false, onNavigate, onItemHint, classNam
               id={labelId}
               className={cn(
                 "px-3 pb-1.5 text-[11px] font-bold tracking-[0.12em] text-text-subtle uppercase",
-                collapsed && "max-xl:sr-only",
+                collapsed && "sr-only",
               )}
             >
               {group.label}
             </p>
             {collapsed && groupIndex > 0 ? (
-              <span aria-hidden="true" className="mx-2 mb-1.5 hidden h-px bg-divider max-xl:block" />
+              <span aria-hidden="true" className="mx-2 mb-1.5 block h-px bg-divider" />
             ) : null}
             <ul aria-labelledby={labelId} className="flex flex-col gap-0.5">
               {group.items.map((item) => {
                 const active = isNavItemActive(item.href, pathname);
                 const Icon = item.icon;
-                // Support tickets shows the live count of tickets waiting for support; other items keep their static number.
-                const badge = item.href === "/tickets" ? waiting : item.badge;
+                // Live counts: tickets waiting for support, orders and payments waiting for a decision, services with a panel step to do. Other items keep their static number.
+                const badge =
+                  item.href === "/tickets" ? waiting : item.href === "/orders" ? pendingOrders : item.href === "/payments" ? pendingPayments : item.href === "/hosting" ? servicesTodo : item.badge;
                 return (
                   <li key={item.href}>
                     <Link
@@ -77,18 +81,17 @@ export function SidebarNav({ collapsed = false, onNavigate, onItemHint, classNam
                         active
                           ? "bg-primary-soft text-primary hover:text-primary"
                           : "text-text-secondary hover:bg-primary-hover-soft hover:text-primary",
-                        collapsed && "max-xl:justify-center max-xl:gap-0 max-xl:px-0",
+                        collapsed && "justify-center gap-0 px-0",
                       )}
                     >
                       <Icon aria-hidden="true" strokeWidth={1.8} className="size-[18px] shrink-0" />
-                      <span className={cn("min-w-0 truncate", collapsed && "max-xl:sr-only")}>{item.label}</span>
+                      <span className={cn("min-w-0 truncate", collapsed && "sr-only")}>{item.label}</span>
                       {badge ? (
                         <Badge
                           count={badge}
                           className={cn(
                             "ml-auto",
-                            collapsed &&
-                              "max-xl:absolute max-xl:top-0.5 max-xl:right-0.5 max-xl:ml-0 max-xl:min-w-0 max-xl:px-1.5 max-xl:py-0 max-xl:text-[10px]",
+                            collapsed && "absolute top-0.5 right-0.5 ml-0 min-w-0 px-1.5 py-0 text-[10px]",
                           )}
                         />
                       ) : null}

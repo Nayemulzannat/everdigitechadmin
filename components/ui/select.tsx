@@ -33,7 +33,7 @@ export function Select({
           aria-describedby={ids.ariaDescribedBy}
           className={cn(
             controlClasses(Boolean(error)),
-            "h-11 cursor-pointer appearance-none truncate pr-10 pl-3 text-text-secondary",
+            "h-10 cursor-pointer appearance-none truncate pr-10 pl-3 text-text-secondary",
             selectClassName,
           )}
           {...props}
