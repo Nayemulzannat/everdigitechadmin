@@ -7,7 +7,8 @@
 #   APP_DIR       the app root, e.g. /home/everdigitech/admin.everdigitech.com
 #   NODEVENV      the activate script of cPanel's Node.js app, e.g.
 #                 /home/everdigitech/nodevenv/admin.everdigitech.com/22/bin/activate
-# Repository variables (same page > Variables), baked into the build:
+# Repository variables (same page > Variables, a secret of the same name also works), baked into the build.
+# NEXT_PUBLIC_API_URL, the admin/site URLs and SITE_URL default to the everdigitech.com production addresses:
 #   NEXT_PUBLIC_API_URL (https://api.everdigitech.com), NEXT_PUBLIC_USE_MOCK (false, or only the areas still mocked,
 #   e.g. dashboard), NEXT_PUBLIC_CLIENT_AREA_URL (https://everdigitech.com/login), and SITE_URL (checked after the deploy).
 
@@ -44,20 +45,13 @@ jobs:
           npx next typegen
           npm run typecheck
 
-      - name: Check the build settings
-        run: |
-          if [ -z "${{ vars.NEXT_PUBLIC_API_URL }}" ]; then
-            echo "::error::Add the repository variable NEXT_PUBLIC_API_URL (Settings > Secrets and variables > Actions > Variables), e.g. https://api.everdigitech.com. Without it the app cannot reach the API."
-            exit 1
-          fi
-
       - name: Build
         run: npm run build
         env:
           NODE_OPTIONS: --max-old-space-size=6144
-          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
-          NEXT_PUBLIC_USE_MOCK: ${{ vars.NEXT_PUBLIC_USE_MOCK }}
-          NEXT_PUBLIC_CLIENT_AREA_URL: ${{ vars.NEXT_PUBLIC_CLIENT_AREA_URL }}
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || secrets.NEXT_PUBLIC_API_URL || 'https://api.everdigitech.com' }}
+          NEXT_PUBLIC_USE_MOCK: ${{ vars.NEXT_PUBLIC_USE_MOCK || secrets.NEXT_PUBLIC_USE_MOCK || 'dashboard' }}
+          NEXT_PUBLIC_CLIENT_AREA_URL: ${{ vars.NEXT_PUBLIC_CLIENT_AREA_URL || secrets.NEXT_PUBLIC_CLIENT_AREA_URL || 'https://everdigitech.com/login' }}
 
       - name: Pack the build
         run: tar --exclude='.next/cache' --exclude='.next/dev' -czf next-build.tgz .next
@@ -128,10 +122,10 @@ jobs:
             echo "Deployed $(git log -1 --format='%h %s')"
 
       - name: Check the admin panel answers
-        if: vars.SITE_URL != ''
+        if: (vars.SITE_URL || 'https://admin.everdigitech.com') != ''
         run: |
           for i in 1 2 3 4 5 6; do
-            if curl -fsS -o /dev/null "${{ vars.SITE_URL }}"; then echo "Healthy"; exit 0; fi
+            if curl -fsS -o /dev/null "${{ vars.SITE_URL || secrets.SITE_URL || 'https://admin.everdigitech.com' }}"; then echo "Healthy"; exit 0; fi
             sleep 10
           done
-          echo "The admin panel did not answer: ${{ vars.SITE_URL }}" && exit 1
+          echo "The admin panel did not answer: ${{ vars.SITE_URL || secrets.SITE_URL || 'https://admin.everdigitech.com' }}" && exit 1
