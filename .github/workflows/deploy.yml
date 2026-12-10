@@ -55,6 +55,27 @@ jobs:
       - name: Pack the build
         run: tar --exclude='.next/cache' --exclude='.next/dev' -czf next-build.tgz .next
 
+      - name: Check the server
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          port: ${{ secrets.SSH_PORT }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          script: |
+            D="${{ secrets.APP_DIR }}"
+            V="${{ secrets.NODEVENV }}"
+            echo "Signed in as $(whoami), home $HOME"
+            if [ -z "$D" ]; then echo "ERROR: the APP_DIR secret is empty"; exit 1; fi
+            if [ ! -d "$D" ]; then echo "ERROR: APP_DIR does not exist: $D"; echo "Folders in $(dirname "$D"):"; ls -la "$(dirname "$D")"; exit 1; fi
+            if [ ! -w "$D" ]; then echo "ERROR: $(whoami) cannot write in $D"; ls -ld "$D"; exit 1; fi
+            if [ ! -d "$D/.git" ]; then echo "ERROR: $D is not a git clone (no .git folder). Clone the repo there first."; exit 1; fi
+            if [ ! -f "$V" ]; then echo "ERROR: the NODEVENV file does not exist: $V"; exit 1; fi
+            mkdir -p "$HOME/deploy-uploads/admin"
+            echo "Server OK: $D"
+
       - name: Upload the build
         uses: appleboy/scp-action@v0.1.7
         with:
@@ -65,7 +86,7 @@ jobs:
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           password: ${{ secrets.SSH_PASSWORD }}
           source: next-build.tgz
-          target: ${{ secrets.APP_DIR }}
+          target: deploy-uploads/admin
 
       - name: Update the server and restart
         uses: appleboy/ssh-action@v1.2.0
@@ -88,8 +109,8 @@ jobs:
 
             echo "== Build from GitHub (replaces the committed .next)"
             rm -rf .next
-            tar -xzf next-build.tgz
-            rm -f next-build.tgz
+            tar -xzf "$HOME/deploy-uploads/admin/next-build.tgz"
+            rm -f "$HOME/deploy-uploads/admin/next-build.tgz"
 
             echo "== Packages (exactly the lockfile, never npm install)"
             npm ci --omit=dev --no-audit --no-fund
