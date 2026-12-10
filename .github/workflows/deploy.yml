@@ -3,7 +3,7 @@
 # Also runs by hand: Actions > Deploy > Run workflow.
 #
 # Repository secrets (Settings > Secrets and variables > Actions > Secrets):
-#   SSH_HOST, SSH_PORT, SSH_USER (the cPanel user), SSH_KEY (private key, recommended) or SSH_PASSWORD,
+#   SSH_HOST, SSH_PORT, SSH_USER (the cPanel user), SSH_KEY (private key, recommended; SSH_PASSPHRASE if the key has one) or SSH_PASSWORD,
 #   APP_DIR       the app root, e.g. /home/everdigitech/admin.everdigitech.com
 #   NODEVENV      the activate script of cPanel's Node.js app, e.g.
 #                 /home/everdigitech/nodevenv/admin.everdigitech.com/22/bin/activate
@@ -59,6 +59,7 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
           password: ${{ secrets.SSH_PASSWORD }}
           source: next-build.tgz
           target: ${{ secrets.APP_DIR }}
@@ -70,6 +71,7 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
           password: ${{ secrets.SSH_PASSWORD }}
           command_timeout: 15m
           script: |
