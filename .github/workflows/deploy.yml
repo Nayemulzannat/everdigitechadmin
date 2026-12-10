@@ -65,8 +65,8 @@ jobs:
           passphrase: ${{ secrets.SSH_PASSPHRASE }}
           password: ${{ secrets.SSH_PASSWORD }}
           script: |
-            D="${{ secrets.APP_DIR }}"
-            V="${{ secrets.NODEVENV }}"
+            D="${{ secrets.APP_DIR || vars.APP_DIR }}"
+            V="${{ secrets.NODEVENV || vars.NODEVENV }}"
             echo "Signed in as $(whoami), home $HOME"
             if [ -z "$D" ]; then echo "ERROR: the APP_DIR secret is empty"; exit 1; fi
             if [ ! -d "$D" ]; then echo "ERROR: APP_DIR does not exist: $D"; echo "Folders in $(dirname "$D"):"; ls -la "$(dirname "$D")"; exit 1; fi
@@ -100,8 +100,8 @@ jobs:
           command_timeout: 15m
           script: |
             set -e
-            source "${{ secrets.NODEVENV }}"
-            cd "${{ secrets.APP_DIR }}"
+            source "${{ secrets.NODEVENV || vars.NODEVENV }}"
+            cd "${{ secrets.APP_DIR || vars.APP_DIR }}"
 
             echo "== Code"
             git fetch origin master
