@@ -44,6 +44,13 @@ jobs:
           npx next typegen
           npm run typecheck
 
+      - name: Check the build settings
+        run: |
+          if [ -z "${{ vars.NEXT_PUBLIC_API_URL }}" ]; then
+            echo "::error::Add the repository variable NEXT_PUBLIC_API_URL (Settings > Secrets and variables > Actions > Variables), e.g. https://api.everdigitech.com. Without it the app cannot reach the API."
+            exit 1
+          fi
+
       - name: Build
         run: npm run build
         env:
